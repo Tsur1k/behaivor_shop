@@ -25,6 +25,8 @@ from src.model.metrics import (
     find_best_f1_threshold,
 )
 
+from sklearn.metrics import roc_auc_score, average_precision_score
+
 def _read_gold_pandas(gold_dir: Path) -> pd.DataFrame:
     parquet_files = sorted(gold_dir.rglob("*.parquet"))
     if not parquet_files:
@@ -120,8 +122,8 @@ def _eval_split(y_true: np.ndarray, y_prob: np.ndarray, threshold: float | None,
     res: dict[str, Any] = {
         "rows": int(len(y_true)),
         "positives": int(np.sum(y_true == 1)) if len(y_true) else 0,
-        "roc_auc": _auc_roc_sklearn_free(y_true, y_prob),
-        "pr_auc": _auc_pr_sklearn_free(y_true, y_prob),
+        "roc_auc": roc_auc_score(y_true, y_prob),
+        "pr_auc": average_precision_score(y_true, y_prob),
         "ks": compute_ks_statistic(y_true, y_prob),
         "at_0_5": compute_binary_metrics_at_threshold(y_true, y_prob, 0.5),
         "at_best_f1": compute_binary_metrics_at_threshold(y_true, y_prob, used_t),

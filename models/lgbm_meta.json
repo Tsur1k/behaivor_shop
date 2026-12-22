@@ -1,0 +1,24 @@
+{
+  "model_type": "LightGBM",
+  "model_file": "models/lgbm_model.txt",
+  "train_sec": 1.46,
+  "best_iteration": 1,
+  "scale_pos_weight": 27.3576,
+  "threshold": 0.09,
+  "split_bounds": {
+    "min_date": "2019-10-01",
+    "train_end_date": "2019-10-07",
+    "val_end_date": "2019-10-09",
+    "max_date": "2019-10-11"
+  },
+  "features": [
+    "events_before",
+    "carts_before",
+    "avg_price",
+    "max_price",
+    "hour_of_day",
+    "is_weekend",
+    "brand",
+    "category_l1"
+  ]
+}

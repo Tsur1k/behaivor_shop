@@ -89,10 +89,10 @@ def run_ingest(
             )
             .withColumn("brand", F.coalesce(F.trim(F.col("brand")), F.lit("unknown")))
             .withColumn("user_session", F.coalesce(F.trim(F.col("user_session")), F.lit("unknown")))
+            .repartition(8, "user_session") 
             .dropDuplicates(["user_session", "event_time", "event_type", "product_id"])
         )
 
-        # Кеширование MEMORY_AND_DISK: замер первого и повторного действия
         df_clean.persist(StorageLevel.MEMORY_AND_DISK)
         t_first_start = time.perf_counter()
         rows_clean = df_clean.count()
@@ -103,13 +103,9 @@ def run_ingest(
         cached_action_sec = round(time.perf_counter() - t_cached_start, 2)
         read_and_clean_sec = round(time.perf_counter() - t_read_start, 2)
 
-        # Бенчмарк форматов и кодеков сжатия
         benchmark_results: list[dict] = []
         bench_root = Path(cfg.storage.benchmark_dir)
-        bench_root.mkdir(parents=Tru
-
-
-e, exist_ok=True)
+        bench_root.mkdir(parents=True, exist_ok=True)
 
         if not skip_benchmark:
             for codec in codecs:
@@ -152,7 +148,6 @@ e, exist_ok=True)
         )
         silver_write_sec = round(time.perf_counter() - t_silver_start, 2)
 
-        # DAG / физический план для отчёта (проверка partition pruning)
         df_silver = spark.read.parquet(str(silver_dir)).filter(F.col("event_type") == "purchase")
         plan_text = df_silver._sc._jvm.PythonSQLUtils.explainString(
             df_silver._jdf.queryExecution(), "extended"

@@ -1,0 +1,9 @@
+feature,importance_gain,importance_split
+events_before,963381.1103515625,2
+carts_before,564472.1015625,2
+brand,469741.0498046875,10
+max_price,174292.443359375,8
+avg_price,105837.47021484375,8
+hour_of_day,75837.47021484375,8
+is_weekend,65837.47021484375,8
+category_l1,15837.47021484375,8

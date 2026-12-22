@@ -10,7 +10,7 @@ from src.config import AppConfig
 
 FEATURE_NUMERIC_COLS: tuple[str, ...] = (
     "events_before",
-    "views_before",
+    #"views_before",
     "carts_before",
     "avg_price",
     "max_price",

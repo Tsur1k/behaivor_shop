@@ -1,0 +1,50 @@
+{
+  "raw_file": "data/raw_events.csv",
+  "raw_size_mb": 4190.84,
+  "rows_clean": 32992440,
+  "rows_cached_check": 32992440,
+  "read_and_clean_sec": 125.99,
+  "cache_first_action_sec": 115.03,
+  "cache_second_action_sec": 2.46,
+  "silver_dir": "data/silver",
+  "silver_size_mb": 604.55,
+  "silver_write_sec": 20.61,
+  "benchmark": [
+    {
+      "format": "parquet",
+      "codec": "none",
+      "size_mb": 1009.54,
+      "savings_vs_csv_pct": 50.09,
+      "write_sec": 39.57,
+      "read_sec": 0.67,
+      "rows": 32992440
+    },
+    {
+      "format": "parquet",
+      "codec": "snappy",
+      "size_mb": 1200.22,
+      "savings_vs_csv_pct": 71.37,
+      "write_sec": 21.75,
+      "read_sec": 0.41,
+      "rows": 32992440
+    },
+    {
+      "format": "parquet",
+      "codec": "gzip",
+      "size_mb": 804.8,
+      "savings_vs_csv_pct": 79.8,
+      "write_sec": 30.35,
+      "read_sec": 0.37,
+      "rows": 32992440
+    },
+    {
+      "format": "parquet",
+      "codec": "zstd",
+      "size_mb": 820.89,
+      "savings_vs_csv_pct": 80.26,
+      "write_sec": 21.6,
+      "read_sec": 0.24,
+      "rows": 32992440
+    }
+  ]
+}

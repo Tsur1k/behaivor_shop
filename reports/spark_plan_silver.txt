@@ -1,0 +1,17 @@
+== Parsed Logical Plan ==
+'Filter '`=`('event_type, purchase)
++- Relation [event_time#1905,event_type#1906,product_id#1907L,category_id#1908L,category_code#1909,brand#1910,price#1911,user_id#1912L,user_session#1913,category_l1#1914,event_date#1915] parquet
+
+== Analyzed Logical Plan ==
+event_time: timestamp, event_type: string, product_id: bigint, category_id: bigint, category_code: string, brand: string, price: double, user_id: bigint, user_session: string, category_l1: string, event_date: date
+Filter (event_type#1906 = purchase)
++- Relation [event_time#1905,event_type#1906,product_id#1907L,category_id#1908L,category_code#1909,brand#1910,price#1911,user_id#1912L,user_session#1913,category_l1#1914,event_date#1915] parquet
+
+== Optimized Logical Plan ==
+Filter (isnotnull(event_type#1906) AND (event_type#1906 = purchase))
++- Relation [event_time#1905,event_type#1906,product_id#1907L,category_id#1908L,category_code#1909,brand#1910,price#1911,user_id#1912L,user_session#1913,category_l1#1914,event_date#1915] parquet
+
+== Physical Plan ==
+*(1) Filter (isnotnull(event_type#1906) AND (event_type#1906 = purchase))
++- *(1) ColumnarToRow
+   +- FileScan parquet [event_time#1905,event_type#1906,product_id#1907L,category_id#1908L,category_code#1909,brand#1910,price#1911,user_id#1912L,user_session#1913,category_l1#1914,event_date#1915] Batched: true, DataFilters: [isnotnull(event_type#1906), (event_type#1906 = purchase)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/tsurik/training/python/behaivor_shop/data/silver], PartitionFilters: [], PushedFilters: [IsNotNull(event_type), EqualTo(event_type,purchase)], ReadSchema: struct<event_time:timestamp,event_type:string,product_id:bigint,category_id:bigint,category_code:...
